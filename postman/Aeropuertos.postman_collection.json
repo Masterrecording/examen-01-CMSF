@@ -1,0 +1,290 @@
+{
+  "info": {
+    "name": "Aeropuertos API",
+    "_postman_id": "dd59d9ca-b87f-4f80-8f2c-72c275ad5f89",
+    "description": "Pruebas CRUD para la API de aeropuertos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Todos los aeropuertos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/aeropuertos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "aeropuertos"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status es 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('La respuesta es un arreglo', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST - Crear aeropuerto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Aeropuerto Internacional Benito Juarez\",\n  \"ciudad\": \"Ciudad de Mexico\",\n  \"pais\": \"Mexico\",\n  \"codigo\": \"MEX\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/aeropuertos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "aeropuertos"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status es 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "var jsonData = pm.response.json();",
+              "",
+              "pm.test('Devuelve el aeropuerto creado con id', function () {",
+              "    pm.expect(jsonData.id).to.be.a('number');",
+              "    pm.expect(jsonData.nombre).to.eql('Aeropuerto Internacional Benito Juarez');",
+              "    pm.expect(jsonData.ciudad).to.eql('Ciudad de Mexico');",
+              "    pm.expect(jsonData.pais).to.eql('Mexico');",
+              "    pm.expect(jsonData.codigo).to.eql('MEX');",
+              "});",
+              "",
+              "pm.collectionVariables.set('aeropuertoId', jsonData.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET - Aeropuerto por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/aeropuertos/{{aeropuertoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "aeropuertos",
+            "{{aeropuertoId}}"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status es 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('El id coincide con aeropuertoId', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.eql(Number(pm.collectionVariables.get('aeropuertoId')));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT - Actualizar aeropuerto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Aeropuerto Internacional El Dorado\",\n  \"ciudad\": \"Bogota\",\n  \"pais\": \"Colombia\",\n  \"codigo\": \"BOG\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/aeropuertos/{{aeropuertoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "aeropuertos",
+            "{{aeropuertoId}}"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status es 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Se actualizan los campos esperados', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.nombre).to.eql('Aeropuerto Internacional El Dorado');",
+              "    pm.expect(jsonData.ciudad).to.eql('Bogota');",
+              "    pm.expect(jsonData.pais).to.eql('Colombia');",
+              "    pm.expect(jsonData.codigo).to.eql('BOG');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE - Eliminar aeropuerto",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/aeropuertos/{{aeropuertoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "aeropuertos",
+            "{{aeropuertoId}}"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status es 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET - Validar que ya no existe en listado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/aeropuertos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "aeropuertos"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status es 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('El aeropuerto eliminado no aparece en la lista', function () {",
+              "    var jsonData = pm.response.json();",
+              "    var aeropuertoId = Number(pm.collectionVariables.get('aeropuertoId'));",
+              "    var existe = jsonData.some(function (a) { return a.id === aeropuertoId; });",
+              "    pm.expect(existe).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET - Id invalido (debe fallar)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/aeropuertos/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "aeropuertos",
+            "abc"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status es 400 por ParseIntPipe', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Respuesta de error contiene mensaje', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.message).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "aeropuertoId",
+      "value": ""
+    }
+  ]
+}
